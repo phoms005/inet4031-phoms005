@@ -1,0 +1,15 @@
+$ kubectl get pods -A -o wide
+NAMESPACE     NAME                                             READY   STATUS             RESTARTS        AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+default       db-68dc786d-c4rxz                                0/1     Running            1 (21m ago)     27d   10.42.0.155   inet4031   <none>           <none>
+default       db-exporter-5bd684db7b-k7tr4                     1/1     Running            2 (21m ago)     34d   10.42.0.154   inet4031   <none>           <none>
+default       web-7b876d4578-m7pbf                             0/1     CrashLoopBackOff   8 (3m43s ago)   27d   10.42.0.156   inet4031   <none>           <none>
+kube-system   coredns-54996dc9b4-gbq8j                         1/1     Running            28 (21m ago)    69d   10.42.0.159   inet4031   <none>           <none>
+kube-system   helm-install-traefik-crd-9vhpf                   0/1     Completed          0               69d   <none>        inet4031   <none>           <none>
+kube-system   helm-install-traefik-lkngk                       0/1     Completed          2 (69d ago)     69d   <none>        inet4031   <none>           <none>
+kube-system   local-path-provisioner-77b9867795-67ll9          1/1     Running            17 (21m ago)    69d   10.42.0.161   inet4031   <none>           <none>
+kube-system   metrics-server-6dc596dfb8-fpqpc                  1/1     Running            29 (21m ago)    69d   10.42.0.153   inet4031   <none>           <none>
+kube-system   svclb-traefik-8b4e8773-xgrdt                     2/2     Running            34 (21m ago)    69d   10.42.0.158   inet4031   <none>           <none>
+kube-system   traefik-59b7647586-j469d                         1/1     Running            36 (18m ago)    69d   10.42.0.157   inet4031   <none>           <none>
+monitoring    prometheus-kube-state-metrics-86f6b846bf-hw88p   1/1     Running            16 (21m ago)    55d   10.42.0.160   inet4031   <none>           <none>
+monitoring    prometheus-prometheus-node-exporter-wssk6        1/1     Running            15 (18m ago)    55d   10.0.2.15     inet4031   <none>           <none>
+monitoring    prometheus-server-6944b769c9-v8kgd               2/2     Running            18 (21m ago)    55d   10.42.0.162   inet4031   <none>           <none>
