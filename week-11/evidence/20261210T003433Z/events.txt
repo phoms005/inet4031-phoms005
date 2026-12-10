@@ -1,0 +1,244 @@
+$ kubectl get events -A --sort-by=.lastTimestamp
+NAMESPACE     LAST SEEN   TYPE      REASON                           OBJECT                                               MESSAGE
+default       27d         Normal    Scheduled                        pod/web-669d9bf99b-7dv84                             Successfully assigned default/web-669d9bf99b-7dv84 to inet4031
+default       21m         Normal    Starting                         node/inet4031
+default       27d         Normal    Scheduled                        pod/web-7b876d4578-kgf22                             Successfully assigned default/web-7b876d4578-kgf22 to inet4031
+default       27d         Normal    Scheduled                        pod/web-7b876d4578-m7pbf                             Successfully assigned default/web-7b876d4578-m7pbf to inet4031
+default       27d         Warning   FailedScheduling                 pod/web-7b876d4578-kgf22                             0/1 nodes are available: 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system   27d         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Readiness probe failed: Get "https://10.42.0.139:10250/readyz": context deadline exceeded
+kube-system   27d         Warning   Unhealthy                        pod/traefik-59b7647586-j469d                         Readiness probe failed: Get "http://10.42.0.146:8080/ping": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+monitoring    27d         Warning   Unhealthy                        pod/prometheus-prometheus-node-exporter-wssk6        Liveness probe failed: Get "http://10.0.2.15:9100/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+monitoring    27d         Warning   Unhealthy                        pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Readiness probe failed: Get "http://10.42.0.141:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+default       27d         Warning   Unhealthy                        pod/db-68dc786d-c4rxz                                Readiness probe failed: command timed out: "sh -c pg_isready -U $POSTGRES_USER -d $POSTGRES_DB" timed out after 5s
+kube-system   27d         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Readiness probe failed: Get "https://10.42.0.139:10250/readyz": dial tcp 10.42.0.139:10250: connect: connection refused
+monitoring    27d         Warning   Unhealthy                        pod/prometheus-server-6944b769c9-v8kgd               Readiness probe failed: Get "http://10.42.0.140:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+monitoring    27d         Warning   Unhealthy                        pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Liveness probe failed: Get "http://10.42.0.141:8080/livez": EOF (Client.Timeout exceeded while awaiting headers)
+kube-system   27d         Normal    Started                          pod/traefik-59b7647586-j469d                         Container started
+kube-system   27d         Normal    UpdatedLoadBalancer              service/traefik                                      Updated LoadBalancer with new IPs: [10.0.2.15] -> [10.0.2.15]
+kube-system   27d         Warning   Unhealthy                        pod/coredns-54996dc9b4-gbq8j                         Readiness probe failed: Get "http://10.42.0.142:8181/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+kube-system   27d         Normal    Killing                          pod/traefik-59b7647586-j469d                         Container traefik failed liveness probe, will be restarted
+kube-system   27d         Warning   BackOff                          pod/traefik-59b7647586-j469d                         Back-off restarting failed container traefik in pod traefik-59b7647586-j469d_kube-system(a19dd22f-744e-4ec6-9d53-9fd1d8a05e2c)
+kube-system   27d         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Readiness probe failed: Get "https://10.42.0.139:10250/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+monitoring    27d         Warning   Unhealthy                        pod/prometheus-prometheus-node-exporter-wssk6        Readiness probe failed: Get "http://10.0.2.15:9100/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+monitoring    27d         Warning   Unhealthy                        pod/prometheus-server-6944b769c9-v8kgd               Liveness probe failed: Get "http://10.42.0.140:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+kube-system   27d         Normal    Killing                          pod/metrics-server-6dc596dfb8-fpqpc                  Container metrics-server failed liveness probe, will be restarted
+monitoring    27d         Normal    Killing                          pod/prometheus-prometheus-node-exporter-wssk6        Container node-exporter failed liveness probe, will be restarted
+monitoring    27d         Normal    Pulled                           pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Container image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0" already present on machine and can be accessed by the pod
+monitoring    27d         Normal    Created                          pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Container created
+monitoring    27d         Normal    Started                          pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Container started
+monitoring    27d         Normal    Killing                          pod/prometheus-server-6944b769c9-v8kgd               Container prometheus-server-configmap-reload failed liveness probe, will be restarted
+kube-system   27d         Warning   NodeNotReady                     pod/svclb-traefik-8b4e8773-xgrdt                     Node is not ready
+kube-system   27d         Warning   UnAvailableLoadBalancer          service/traefik                                      There are no available nodes for LoadBalancer
+default       27d         Normal    SuccessfulCreate                 replicaset/web-7b876d4578                            Created pod: web-7b876d4578-kgf22
+monitoring    27d         Warning   NodeNotReady                     pod/prometheus-server-6944b769c9-v8kgd               Node is not ready
+default       27d         Warning   Failed                           pod/web-7b876d4578-kgf22                             Error: failed to sync configmap cache: timed out waiting for the condition
+default       27d         Normal    Pulled                           pod/web-7b876d4578-kgf22                             Container image "docker.io/library/week-4-web:v2" already present on machine and can be accessed by the pod
+default       27d         Normal    Created                          pod/web-7b876d4578-kgf22                             Container created
+default       27d         Normal    Started                          pod/web-7b876d4578-kgf22                             Container started
+default       27d         Warning   Unhealthy                        pod/web-6fb964c8f7-9pw2g                             Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+kube-system   27d         Normal    Pulled                           pod/traefik-59b7647586-j469d                         Container image "rancher/mirrored-library-traefik:3.7.8" already present on machine and can be accessed by the pod
+monitoring    27d         Warning   Unhealthy                        pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Liveness probe failed: Get "http://10.42.0.141:8080/livez": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+monitoring    27d         Warning   Unhealthy                        pod/prometheus-server-6944b769c9-v8kgd               Readiness probe failed: Get "http://10.42.0.140:9090/-/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+kube-system   27d         Normal    Created                          pod/traefik-59b7647586-j469d                         Container created
+monitoring    27d         Normal    Killing                          pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Container kube-state-metrics failed liveness probe, will be restarted
+default       27d         Normal    NodeNotReady                     node/inet4031                                        Node inet4031 status is now: NodeNotReady
+monitoring    27d         Warning   BackOff                          pod/prometheus-prometheus-node-exporter-wssk6        Back-off restarting failed container node-exporter in pod prometheus-prometheus-node-exporter-wssk6_monitoring(741924ff-5a1c-4bff-8858-c8c2746098bc)
+kube-system   27d         Normal    Killing                          pod/coredns-54996dc9b4-gbq8j                         Container coredns failed liveness probe, will be restarted
+default       27d         Warning   NodeNotReady                     pod/web-6fb964c8f7-9pw2g                             Node is not ready
+default       27d         Normal    NodeHasSufficientMemory          node/inet4031                                        Node inet4031 status is now: NodeHasSufficientMemory
+default       27d         Normal    NodeReady                        node/inet4031                                        Node inet4031 status is now: NodeReady
+default       27d         Normal    ScalingReplicaSet                deployment/web                                       Scaled down replica set web-6fb964c8f7 from 1 to 0
+default       27d         Normal    NodeHasSufficientPID             node/inet4031                                        Node inet4031 status is now: NodeHasSufficientPID
+default       27d         Normal    NodeHasNoDiskPressure            node/inet4031                                        Node inet4031 status is now: NodeHasNoDiskPressure
+default       27d         Warning   Unhealthy                        pod/db-exporter-5bd684db7b-k7tr4                     Readiness probe failed: Get "http://10.42.0.145:9187/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+default       27d         Warning   NodeNotReady                     pod/db-68dc786d-c4rxz                                Node is not ready
+kube-system   27d         Warning   Unhealthy                        pod/traefik-59b7647586-j469d                         Liveness probe failed: Get "http://10.42.0.146:8080/ping": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+default       27d         Warning   NodeNotReady                     pod/db-exporter-5bd684db7b-k7tr4                     Node is not ready
+kube-system   27d         Warning   BackOff                          pod/metrics-server-6dc596dfb8-fpqpc                  Back-off restarting failed container metrics-server in pod metrics-server-6dc596dfb8-fpqpc_kube-system(96a14e30-de7d-4855-aa22-3b33d011b8f8)
+monitoring    27d         Warning   NodeNotReady                     pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Node is not ready
+monitoring    27d         Warning   FailedToUpdateEndpointSlices     service/prometheus-kube-state-metrics                Error updating Endpoint Slices for Service monitoring/prometheus-kube-state-metrics: failed to update prometheus-kube-state-metrics-fwp77 EndpointSlice for Service monitoring/prometheus-kube-state-metrics: Timeout: request did not complete within requested timeout - context deadline exceeded
+default       27d         Warning   FailedDelete                     replicaset/web-6fb964c8f7                            Error deleting: Timeout: request did not complete within requested timeout - context deadline exceeded
+monitoring    27d         Warning   FailedToUpdateEndpoint           endpoints/prometheus-kube-state-metrics              Failed to update endpoint monitoring/prometheus-kube-state-metrics: Timeout: request did not complete within requested timeout - context deadline exceeded
+default       27d         Warning   Unhealthy                        pod/web-7b876d4578-kgf22                             Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+default       27d         Warning   NodeNotReady                     pod/web-7b876d4578-kgf22                             Node is not ready
+monitoring    27d         Normal    Pulled                           pod/prometheus-prometheus-node-exporter-wssk6        Container image "quay.io/prometheus/node-exporter:v1.12.1" already present on machine and can be accessed by the pod
+kube-system   27d         Warning   NodeNotReady                     pod/coredns-54996dc9b4-gbq8j                         Node is not ready
+kube-system   27d         Warning   NodeNotReady                     pod/local-path-provisioner-77b9867795-67ll9          Node is not ready
+monitoring    27d         Normal    Created                          pod/prometheus-prometheus-node-exporter-wssk6        Container created
+monitoring    27d         Normal    Started                          pod/prometheus-prometheus-node-exporter-wssk6        Container started
+monitoring    27d         Normal    TaintManagerEviction             pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Cancelling deletion of Pod monitoring/prometheus-kube-state-metrics-86f6b846bf-hw88p
+kube-system   27d         Normal    TaintManagerEviction             pod/helm-install-traefik-lkngk                       Cancelling deletion of Pod kube-system/helm-install-traefik-lkngk
+kube-system   27d         Normal    TaintManagerEviction             pod/metrics-server-6dc596dfb8-fpqpc                  Cancelling deletion of Pod kube-system/metrics-server-6dc596dfb8-fpqpc
+default       27d         Normal    Killing                          pod/web-6fb964c8f7-9pw2g                             Stopping container web
+default       27d         Normal    TaintManagerEviction             pod/db-68dc786d-c4rxz                                Cancelling deletion of Pod default/db-68dc786d-c4rxz
+kube-system   27d         Normal    TaintManagerEviction             pod/local-path-provisioner-77b9867795-67ll9          Cancelling deletion of Pod kube-system/local-path-provisioner-77b9867795-67ll9
+monitoring    27d         Normal    TaintManagerEviction             pod/prometheus-server-6944b769c9-v8kgd               Cancelling deletion of Pod monitoring/prometheus-server-6944b769c9-v8kgd
+kube-system   27d         Normal    TaintManagerEviction             pod/traefik-59b7647586-j469d                         Cancelling deletion of Pod kube-system/traefik-59b7647586-j469d
+kube-system   27d         Normal    TaintManagerEviction             pod/coredns-54996dc9b4-gbq8j                         Cancelling deletion of Pod kube-system/coredns-54996dc9b4-gbq8j
+default       27d         Normal    TaintManagerEviction             pod/db-exporter-5bd684db7b-k7tr4                     Cancelling deletion of Pod default/db-exporter-5bd684db7b-k7tr4
+kube-system   27d         Normal    TaintManagerEviction             pod/helm-install-traefik-crd-9vhpf                   Cancelling deletion of Pod kube-system/helm-install-traefik-crd-9vhpf
+default       27d         Normal    TaintManagerEviction             pod/web-7b876d4578-kgf22                             Cancelling deletion of Pod default/web-7b876d4578-kgf22
+default       27d         Normal    TaintManagerEviction             pod/web-6fb964c8f7-9pw2g                             Cancelling deletion of Pod default/web-6fb964c8f7-9pw2g
+monitoring    27d         Normal    Pulled                           pod/prometheus-server-6944b769c9-v8kgd               Container image "quay.io/prometheus-operator/prometheus-config-reloader:v0.94.1" already present on machine and can be accessed by the pod
+monitoring    27d         Normal    Created                          pod/prometheus-server-6944b769c9-v8kgd               Container created
+monitoring    27d         Normal    Started                          pod/prometheus-server-6944b769c9-v8kgd               Container started
+kube-system   27d         Normal    UpdatedLoadBalancer              service/traefik                                      Updated LoadBalancer with new IPs: [] -> [10.0.2.15]
+kube-system   27d         Warning   BackOff                          pod/coredns-54996dc9b4-gbq8j                         Back-off restarting failed container coredns in pod coredns-54996dc9b4-gbq8j_kube-system(2700cd43-1355-4297-96cf-75a381f45000)
+default       27d         Warning   Unhealthy                        pod/web-7b876d4578-kgf22                             Readiness probe failed: Traceback (most recent call last):...
+kube-system   27d         Normal    Pulled                           pod/coredns-54996dc9b4-gbq8j                         Container image "rancher/mirrored-coredns-coredns:1.14.6" already present on machine and can be accessed by the pod
+kube-system   27d         Normal    Pulled                           pod/metrics-server-6dc596dfb8-fpqpc                  Container image "rancher/mirrored-metrics-server:v0.9.0" already present on machine and can be accessed by the pod
+kube-system   27d         Normal    Created                          pod/coredns-54996dc9b4-gbq8j                         Container created
+kube-system   27d         Normal    Created                          pod/metrics-server-6dc596dfb8-fpqpc                  Container created
+kube-system   27d         Normal    Started                          pod/coredns-54996dc9b4-gbq8j                         Container started
+kube-system   27d         Normal    Started                          pod/metrics-server-6dc596dfb8-fpqpc                  Container started
+kube-system   27d         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Readiness probe failed: HTTP probe failed with statuscode: 500
+default       27d         Normal    ScalingReplicaSet                deployment/web                                       Scaled up replica set web-669d9bf99b from 0 to 1
+default       27d         Normal    SuccessfulCreate                 replicaset/web-669d9bf99b                            Created pod: web-669d9bf99b-7dv84
+default       27d         Normal    Created                          pod/web-669d9bf99b-7dv84                             Container created
+default       27d         Normal    Pulled                           pod/web-669d9bf99b-7dv84                             Container image "docker.io/library/week-4-web:v2" already present on machine and can be accessed by the pod
+default       27d         Normal    Started                          pod/web-669d9bf99b-7dv84                             Container started
+default       27d         Normal    ScalingReplicaSet                deployment/web                                       Scaled down replica set web-7b876d4578 from 1 to 0
+default       27d         Normal    SuccessfulDelete                 replicaset/web-7b876d4578                            Deleted pod: web-7b876d4578-kgf22
+default       27d         Normal    Killing                          pod/web-7b876d4578-kgf22                             Stopping container web
+default       27d         Warning   Unhealthy                        pod/web-7b876d4578-kgf22                             Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+default       27d         Warning   Unhealthy                        pod/web-669d9bf99b-7dv84                             Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+default       27d         Normal    SuccessfulCreate                 replicaset/web-7b876d4578                            Created pod: web-7b876d4578-m7pbf
+default       27d         Normal    ScalingReplicaSet                deployment/web                                       Scaled up replica set web-7b876d4578 from 0 to 1
+default       27d         Normal    Created                          pod/web-7b876d4578-m7pbf                             Container created
+default       27d         Normal    Pulled                           pod/web-7b876d4578-m7pbf                             Container image "docker.io/library/week-4-web:v2" already present on machine and can be accessed by the pod
+default       27d         Normal    Started                          pod/web-7b876d4578-m7pbf                             Container started
+default       27d         Normal    ScalingReplicaSet                deployment/web                                       Scaled down replica set web-669d9bf99b from 1 to 0
+default       27d         Normal    Killing                          pod/web-669d9bf99b-7dv84                             Stopping container web
+default       27d         Normal    SuccessfulDelete                 replicaset/web-669d9bf99b                            Deleted pod: web-669d9bf99b-7dv84
+default       27d         Warning   Unhealthy                        pod/web-669d9bf99b-7dv84                             Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled
+default       21m         Normal    CertificateExpirationOK          node/inet4031                                        Node and Certificate Authority certificates managed by k3s are OK
+default       21m         Normal    NodeHasSufficientPID             node/inet4031                                        Node inet4031 status is now: NodeHasSufficientPID
+default       21m         Normal    NodeHasNoDiskPressure            node/inet4031                                        Node inet4031 status is now: NodeHasNoDiskPressure
+default       21m         Normal    NodeHasSufficientMemory          node/inet4031                                        Node inet4031 status is now: NodeHasSufficientMemory
+default       21m         Normal    NodeAllocatableEnforced          node/inet4031                                        Updated Node Allocatable limit across pods
+default       21m         Normal    Starting                         node/inet4031                                        Starting kubelet.
+kube-system   21m         Normal    SandboxChanged                   pod/metrics-server-6dc596dfb8-fpqpc                  Pod sandbox changed, it will be killed and re-created.
+kube-system   21m         Normal    SandboxChanged                   pod/svclb-traefik-8b4e8773-xgrdt                     Pod sandbox changed, it will be killed and re-created.
+default       21m         Normal    SandboxChanged                   pod/db-exporter-5bd684db7b-k7tr4                     Pod sandbox changed, it will be killed and re-created.
+default       21m         Warning   Rebooted                         node/inet4031                                        Node inet4031 has been rebooted, boot id: 7fdc2156-f7c8-4363-8381-74f35d070c6b
+kube-system   21m         Normal    EnsuringLoadBalancer             service/traefik                                      Ensuring load balancer
+kube-system   21m         Normal    AppliedDaemonSet                 service/traefik                                      Applied LoadBalancer DaemonSet kube-system/svclb-traefik-8b4e8773
+default       21m         Normal    SandboxChanged                   pod/web-7b876d4578-m7pbf                             Pod sandbox changed, it will be killed and re-created.
+default       21m         Normal    SandboxChanged                   pod/db-68dc786d-c4rxz                                Pod sandbox changed, it will be killed and re-created.
+kube-system   21m         Warning   FailedMount                      pod/coredns-54996dc9b4-gbq8j                         MountVolume.SetUp failed for volume "custom-config-volume" : object "kube-system"/"coredns-custom" not registered
+kube-system   21m         Normal    SandboxChanged                   pod/traefik-59b7647586-j469d                         Pod sandbox changed, it will be killed and re-created.
+monitoring    21m         Warning   FailedMount                      pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   MountVolume.SetUp failed for volume "kube-api-access-cdggf" : object "monitoring"/"kube-root-ca.crt" not registered
+kube-system   21m         Normal    ApplyingManifest                 addon/ccm                                            Applying manifest at "/var/lib/rancher/k3s/server/manifests/ccm.yaml"
+kube-system   21m         Warning   FailedMount                      pod/coredns-54996dc9b4-gbq8j                         MountVolume.SetUp failed for volume "config-volume" : object "kube-system"/"coredns" not registered
+monitoring    21m         Warning   FailedMount                      pod/prometheus-server-6944b769c9-v8kgd               MountVolume.SetUp failed for volume "kube-api-access-rb58w" : object "monitoring"/"kube-root-ca.crt" not registered
+kube-system   21m         Warning   FailedMount                      pod/local-path-provisioner-77b9867795-67ll9          MountVolume.SetUp failed for volume "config-volume" : object "kube-system"/"local-path-config" not registered
+monitoring    21m         Normal    SandboxChanged                   pod/prometheus-prometheus-node-exporter-wssk6        Pod sandbox changed, it will be killed and re-created.
+kube-system   21m         Normal    SandboxChanged                   pod/coredns-54996dc9b4-gbq8j                         Pod sandbox changed, it will be killed and re-created.
+monitoring    21m         Warning   FailedMount                      pod/prometheus-server-6944b769c9-v8kgd               MountVolume.SetUp failed for volume "config-volume" : object "monitoring"/"prometheus-server" not registered
+kube-system   21m         Warning   FailedMount                      pod/local-path-provisioner-77b9867795-67ll9          MountVolume.SetUp failed for volume "config-volume" : failed to sync configmap cache: timed out waiting for the condition
+monitoring    21m         Normal    SandboxChanged                   pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Pod sandbox changed, it will be killed and re-created.
+kube-system   21m         Normal    Pulled                           pod/metrics-server-6dc596dfb8-fpqpc                  Container image "rancher/mirrored-metrics-server:v0.9.0" already present on machine and can be accessed by the pod
+default       21m         Normal    Pulled                           pod/db-exporter-5bd684db7b-k7tr4                     Container image "quay.io/prometheuscommunity/postgres-exporter:v0.20.1" already present on machine and can be accessed by the pod
+default       21m         Normal    NodePasswordValidationComplete   node/inet4031                                        Deferred node password secret validation complete
+default       21m         Normal    Pulled                           pod/db-68dc786d-c4rxz                                Container image "postgres:16" already present on machine and can be accessed by the pod
+kube-system   21m         Normal    AppliedManifest                  addon/ccm                                            Applied manifest at "/var/lib/rancher/k3s/server/manifests/ccm.yaml"
+monitoring    21m         Warning   FailedMount                      pod/prometheus-server-6944b769c9-v8kgd               MountVolume.SetUp failed for volume "config-volume" : failed to sync configmap cache: timed out waiting for the condition
+kube-system   21m         Normal    SandboxChanged                   pod/local-path-provisioner-77b9867795-67ll9          Pod sandbox changed, it will be killed and re-created.
+kube-system   21m         Normal    Pulled                           pod/coredns-54996dc9b4-gbq8j                         Container image "rancher/mirrored-coredns-coredns:1.14.6" already present on machine and can be accessed by the pod
+kube-system   21m         Normal    ApplyingManifest                 addon/coredns                                        Applying manifest at "/var/lib/rancher/k3s/server/manifests/coredns.yaml"
+default       21m         Normal    Created                          pod/db-68dc786d-c4rxz                                Container created
+default       21m         Normal    Created                          pod/db-exporter-5bd684db7b-k7tr4                     Container created
+kube-system   21m         Normal    Created                          pod/metrics-server-6dc596dfb8-fpqpc                  Container created
+kube-system   21m         Normal    Pulled                           pod/svclb-traefik-8b4e8773-xgrdt                     Container image "rancher/klipper-lb:v0.4.17" already present on machine and can be accessed by the pod
+kube-system   21m         Normal    Created                          pod/coredns-54996dc9b4-gbq8j                         Container created
+kube-system   21m         Normal    Created                          pod/svclb-traefik-8b4e8773-xgrdt                     Container created
+default       21m         Normal    Started                          pod/db-68dc786d-c4rxz                                Container started
+default       21m         Normal    Started                          pod/db-exporter-5bd684db7b-k7tr4                     Container started
+kube-system   21m         Normal    Started                          pod/metrics-server-6dc596dfb8-fpqpc                  Container started
+kube-system   21m         Normal    Started                          pod/coredns-54996dc9b4-gbq8j                         Container started
+kube-system   21m         Normal    AppliedManifest                  addon/coredns                                        Applied manifest at "/var/lib/rancher/k3s/server/manifests/coredns.yaml"
+kube-system   21m         Normal    ApplyingManifest                 addon/local-storage                                  Applying manifest at "/var/lib/rancher/k3s/server/manifests/local-storage.yaml"
+default       20m         Normal    RegisteredNode                   node/inet4031                                        Node inet4031 event: Registered Node inet4031 in Controller
+monitoring    20m         Normal    SandboxChanged                   pod/prometheus-server-6944b769c9-v8kgd               Pod sandbox changed, it will be killed and re-created.
+kube-system   20m         Warning   UnAvailableLoadBalancer          service/traefik                                      There are no available nodes for LoadBalancer
+kube-system   20m         Normal    ApplyingManifest                 addon/aggregated-metrics-reader                      Applying manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/aggregated-metrics-reader.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/local-storage                                  Applied manifest at "/var/lib/rancher/k3s/server/manifests/local-storage.yaml"
+kube-system   20m         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Readiness probe failed: Get "https://10.42.0.153:10250/readyz": dial tcp 10.42.0.153:10250: connect: connection refused
+kube-system   20m         Normal    AppliedManifest                  addon/auth-delegator                                 Applied manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/auth-delegator.yaml"
+kube-system   20m         Normal    ApplyingManifest                 addon/auth-delegator                                 Applying manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/auth-delegator.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/aggregated-metrics-reader                      Applied manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/aggregated-metrics-reader.yaml"
+kube-system   20m         Normal    ApplyingManifest                 addon/auth-reader                                    Applying manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/auth-reader.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/auth-reader                                    Applied manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/auth-reader.yaml"
+kube-system   20m         Normal    ApplyingManifest                 addon/metrics-apiservice                             Applying manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/metrics-apiservice.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/metrics-apiservice                             Applied manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/metrics-apiservice.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/resource-reader                                Applied manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/resource-reader.yaml"
+kube-system   20m         Normal    ApplyingManifest                 addon/rolebindings                                   Applying manifest at "/var/lib/rancher/k3s/server/manifests/rolebindings.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/metrics-server-service                         Applied manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/metrics-server-service.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/metrics-server-deployment                      Applied manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/metrics-server-deployment.yaml"
+kube-system   20m         Normal    ApplyingManifest                 addon/metrics-server-deployment                      Applying manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/metrics-server-deployment.yaml"
+monitoring    20m         Normal    Pulled                           pod/prometheus-server-6944b769c9-v8kgd               Container image "quay.io/prometheus-operator/prometheus-config-reloader:v0.94.1" already present on machine and can be accessed by the pod
+kube-system   20m         Normal    ApplyingManifest                 addon/resource-reader                                Applying manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/resource-reader.yaml"
+monitoring    20m         Normal    Created                          pod/prometheus-server-6944b769c9-v8kgd               Container created
+kube-system   20m         Warning   Unhealthy                        pod/coredns-54996dc9b4-gbq8j                         Readiness probe failed: Get "http://10.42.0.159:8181/ready": dial tcp 10.42.0.159:8181: connect: connection refused
+kube-system   20m         Normal    ApplyingManifest                 addon/metrics-server-service                         Applying manifest at "/var/lib/rancher/k3s/server/manifests/metrics-server/metrics-server-service.yaml"
+kube-system   20m         Normal    ApplyingManifest                 addon/traefik                                        Applying manifest at "/var/lib/rancher/k3s/server/manifests/traefik.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/rolebindings                                   Applied manifest at "/var/lib/rancher/k3s/server/manifests/rolebindings.yaml"
+kube-system   20m         Normal    ApplyingManifest                 addon/runtimes                                       Applying manifest at "/var/lib/rancher/k3s/server/manifests/runtimes.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/runtimes                                       Applied manifest at "/var/lib/rancher/k3s/server/manifests/runtimes.yaml"
+kube-system   20m         Normal    AppliedManifest                  addon/traefik                                        Applied manifest at "/var/lib/rancher/k3s/server/manifests/traefik.yaml"
+monitoring    20m         Normal    Pulled                           pod/prometheus-server-6944b769c9-v8kgd               Container image "quay.io/prometheus/prometheus:v3.15.0" already present on machine and can be accessed by the pod
+monitoring    20m         Normal    Started                          pod/prometheus-server-6944b769c9-v8kgd               Container started
+kube-system   20m         Normal    Pulled                           pod/svclb-traefik-8b4e8773-xgrdt                     Container image "rancher/klipper-lb:v0.4.17" already present on machine and can be accessed by the pod
+monitoring    20m         Normal    Created                          pod/prometheus-server-6944b769c9-v8kgd               Container created
+default       20m         Warning   Unhealthy                        pod/web-7b876d4578-m7pbf                             Readiness probe failed: Traceback (most recent call last):...
+kube-system   20m         Normal    Started                          pod/svclb-traefik-8b4e8773-xgrdt                     Container started
+kube-system   20m         Normal    Created                          pod/svclb-traefik-8b4e8773-xgrdt                     Container created
+monitoring    20m         Normal    Started                          pod/prometheus-server-6944b769c9-v8kgd               Container started
+monitoring    20m         Warning   Unhealthy                        pod/prometheus-server-6944b769c9-v8kgd               Readiness probe failed: Get "http://10.42.0.162:8080/healthz": dial tcp 10.42.0.162:8080: connect: connection refused
+kube-system   20m         Normal    Pulled                           pod/local-path-provisioner-77b9867795-67ll9          Container image "rancher/local-path-provisioner:v0.0.37" already present on machine and can be accessed by the pod
+kube-system   20m         Normal    Created                          pod/local-path-provisioner-77b9867795-67ll9          Container created
+kube-system   20m         Normal    UpdatedLoadBalancer              service/traefik                                      Updated LoadBalancer with new IPs: [] -> [10.0.2.15]
+kube-system   20m         Normal    Started                          pod/svclb-traefik-8b4e8773-xgrdt                     Container started
+kube-system   20m         Normal    Started                          pod/local-path-provisioner-77b9867795-67ll9          Container started
+kube-system   20m         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Readiness probe failed: HTTP probe failed with statuscode: 500
+kube-system   20m         Warning   Unhealthy                        pod/traefik-59b7647586-j469d                         Liveness probe failed: Get "http://10.42.0.157:8080/ping": dial tcp 10.42.0.157:8080: connect: connection refused
+monitoring    20m         Warning   Unhealthy                        pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Liveness probe failed: Get "http://10.42.0.160:8080/livez": dial tcp 10.42.0.160:8080: connect: connection refused
+default       19m         Warning   Unhealthy                        pod/web-7b876d4578-m7pbf                             Readiness probe failed: command timed out: "python -c import urllib.request; urllib.request.urlopen('http://localhost:5000')" timed out after 5s
+monitoring    19m         Warning   Unhealthy                        pod/prometheus-server-6944b769c9-v8kgd               Readiness probe failed: Get "http://10.42.0.162:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+kube-system   19m         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Readiness probe failed: Get "https://10.42.0.153:10250/readyz": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
+monitoring    19m         Normal    Killing                          pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Container kube-state-metrics failed liveness probe, will be restarted
+monitoring    19m         Warning   Unhealthy                        pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Liveness probe failed: Get "http://10.42.0.160:8080/livez": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+kube-system   19m         Normal    Killing                          pod/traefik-59b7647586-j469d                         Container traefik failed liveness probe, will be restarted
+monitoring    19m         Warning   Unhealthy                        pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Readiness probe failed: Get "http://10.42.0.160:8081/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+monitoring    19m         Warning   Unhealthy                        pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Readiness probe failed: Get "http://10.42.0.160:8081/readyz": read tcp 10.42.0.1:57138->10.42.0.160:8081: read: connection reset by peer
+monitoring    19m         Warning   Unhealthy                        pod/prometheus-prometheus-node-exporter-wssk6        Readiness probe failed: Get "http://10.0.2.15:9100/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+monitoring    19m         Warning   Unhealthy                        pod/prometheus-prometheus-node-exporter-wssk6        Liveness probe failed: Get "http://10.0.2.15:9100/": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+monitoring    19m         Normal    Killing                          pod/prometheus-prometheus-node-exporter-wssk6        Container node-exporter failed liveness probe, will be restarted
+monitoring    19m         Normal    Pulled                           pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Container image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0" already present on machine and can be accessed by the pod
+monitoring    19m         Normal    Created                          pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Container created
+kube-system   18m         Warning   Unhealthy                        pod/traefik-59b7647586-j469d                         Readiness probe failed: HTTP probe failed with statuscode: 503
+monitoring    18m         Normal    Pulled                           pod/prometheus-prometheus-node-exporter-wssk6        Container image "quay.io/prometheus/node-exporter:v1.12.1" already present on machine and can be accessed by the pod
+monitoring    18m         Normal    Created                          pod/prometheus-prometheus-node-exporter-wssk6        Container created
+monitoring    18m         Warning   Unhealthy                        pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Readiness probe failed: Get "http://10.42.0.160:8081/readyz": dial tcp 10.42.0.160:8081: connect: connection refused
+monitoring    18m         Normal    Started                          pod/prometheus-prometheus-node-exporter-wssk6        Container started
+monitoring    18m         Warning   Unhealthy                        pod/prometheus-prometheus-node-exporter-wssk6        Readiness probe failed: Get "http://10.0.2.15:9100/": dial tcp 10.0.2.15:9100: connect: connection refused
+monitoring    18m         Normal    Started                          pod/prometheus-kube-state-metrics-86f6b846bf-hw88p   Container started
+default       18m         Warning   Unhealthy                        pod/web-7b876d4578-m7pbf                             Readiness probe failed:
+kube-system   18m         Warning   Unhealthy                        pod/traefik-59b7647586-j469d                         Readiness probe failed: Get "http://10.42.0.157:8080/ping": dial tcp 10.42.0.157:8080: connect: connection refused
+kube-system   18m         Normal    Pulled                           pod/traefik-59b7647586-j469d                         Container image "rancher/mirrored-library-traefik:3.7.8" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Created                          pod/traefik-59b7647586-j469d                         Container created
+kube-system   18m         Normal    Started                          pod/traefik-59b7647586-j469d                         Container started
+kube-system   18m         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Liveness probe failed: Get "https://10.42.0.153:10250/livez": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
+kube-system   18m         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Readiness probe failed: Get "https://10.42.0.153:10250/readyz": context deadline exceeded
+kube-system   18m         Warning   Unhealthy                        pod/coredns-54996dc9b4-gbq8j                         Readiness probe failed: Get "http://10.42.0.159:8181/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+kube-system   18m         Warning   Unhealthy                        pod/coredns-54996dc9b4-gbq8j                         Liveness probe failed: Get "http://10.42.0.159:8080/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+kube-system   17m         Warning   Unhealthy                        pod/metrics-server-6dc596dfb8-fpqpc                  Readiness probe failed: Get "https://10.42.0.153:10250/readyz": net/http: request canceled (Client.Timeout exceeded while awaiting headers)
+kube-system   17m         Warning   Unhealthy                        pod/traefik-59b7647586-j469d                         Liveness probe failed: Get "http://10.42.0.157:8080/ping": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+kube-system   17m         Warning   Unhealthy                        pod/traefik-59b7647586-j469d                         Readiness probe failed: Get "http://10.42.0.157:8080/ping": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+default       17m         Warning   Unhealthy                        pod/web-7b876d4578-m7pbf                             Readiness probe errored and resulted in unknown state: rpc error: code = Unknown desc = failed to exec in container: container is in CONTAINER_EXITED state
+kube-system   16m         Normal    UpdatedLoadBalancer              service/traefik                                      Updated LoadBalancer with new IPs: [10.0.2.15] -> [10.0.2.15]
+default       3m50s       Normal    Created                          pod/web-7b876d4578-m7pbf                             Container created
+default       3m50s       Normal    Pulled                           pod/web-7b876d4578-m7pbf                             Container image "docker.io/library/week-4-web:v2" already present on machine and can be accessed by the pod
+default       3m49s       Normal    Started                          pod/web-7b876d4578-m7pbf                             Container started
+default       76s         Warning   BackOff                          pod/web-7b876d4578-m7pbf                             Back-off restarting failed container web in pod web-7b876d4578-m7pbf_default(4606a1ec-ecde-4eae-858b-cd9323e11ddf)
+default       47s         Warning   Unhealthy                        pod/db-68dc786d-c4rxz                                Readiness probe failed: /var/run/postgresql:5432 - no response

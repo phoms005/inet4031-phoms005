@@ -1,0 +1,3 @@
+$ kubectl get networkpolicies -A
+NAMESPACE   NAME         POD-SELECTOR   AGE
+default     db-clients   app=db         34d
