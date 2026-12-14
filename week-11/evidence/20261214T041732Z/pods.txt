@@ -1,0 +1,7 @@
+$ kubectl get pods -A -o wide
+NAMESPACE     NAME                                      READY   STATUS              RESTARTS   AGE   IP       NODE                    NOMINATED NODE   READINESS GATES
+kube-system   coredns-8db54c48d-99lw2                   0/1     ContainerCreating   0          54s   <none>   k3d-inet4031-server-0   <none>           <none>
+kube-system   helm-install-traefik-crd-wpnbv            0/1     ContainerCreating   0          38s   <none>   k3d-inet4031-agent-0    <none>           <none>
+kube-system   helm-install-traefik-rzt7s                0/1     ContainerCreating   0          38s   <none>   k3d-inet4031-agent-1    <none>           <none>
+kube-system   local-path-provisioner-5d9d9885bc-mpg6t   0/1     ContainerCreating   0          54s   <none>   k3d-inet4031-server-0   <none>           <none>
+kube-system   metrics-server-786d997795-hfx4z           0/1     ContainerCreating   0          44s   <none>   k3d-inet4031-server-0   <none>           <none>

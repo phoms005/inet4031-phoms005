@@ -1,0 +1,5 @@
+$ kubectl get services -A
+NAMESPACE     NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                  AGE
+default       kubernetes       ClusterIP   10.43.0.1       <none>        443/TCP                  82s
+kube-system   kube-dns         ClusterIP   10.43.0.10      <none>        53/UDP,53/TCP,9153/TCP   63s
+kube-system   metrics-server   ClusterIP   10.43.180.175   <none>        443/TCP                  46s
