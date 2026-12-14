@@ -1,30 +1,21 @@
 # Week 11 Evidence Index
 
-Evidence is collected under `week-11/evidence/`.
+## Environment Evidence
+- Kubernetes nodes and cluster configuration: `week-11/evidence/`
+- Kubernetes workloads and services: `week-11/evidence/`
+- NetworkPolicies and persistent storage: `week-11/evidence/`
+- Tool versions: `TOOL-VERSIONS.txt`
 
-## Required Evidence
+## Performance Evidence
+- Stepped-load test: `week-11/load-tests/stepped-load.js`
+- Node-failure test: `week-11/load-tests/node-failure.js`
+- Node-failure drill: `week-11/node-failure-drill.sh`
 
-| Evidence | Description | Status |
-|---|---|---|
-| Environment | Kubernetes nodes and cluster configuration | Pending final capture |
-| Deployments | Flask, Nginx, and PostgreSQL resources | Pending final capture |
-| Scaling | Flask replicas and HPA behavior | Pending measurement |
-| Load testing | Stepped k6 results, latency, and failures | Pending measurement |
-| Resilience | Three-minute node-failure drill | Pending measurement |
-| Networking | Allowed and denied NetworkPolicy traffic | Pending validation |
-| Monitoring | Prometheus metrics and resource utilization | Pending capture |
+## Network Evidence
+- Network policy validation: `week-11/test-networkpolicies.sh`
+- Request-path architecture: `week-11/ARCHITECTURE.md`
 
-## Evidence Collection
+## Evidence Status
+Configuration and evidence collection scripts have been prepared. Runtime measurements and successful test results have not yet been confirmed.
 
-Run the existing collection script:
-
-`week-11/collect-evidence.sh`
-
-Collected evidence should remain in its timestamped directory.
-
-## Reporting Requirements
-
-- Record actual measurements.
-- Include timestamps for test evidence.
-- Do not report planned tests as completed.
-- Keep evidence associated with the corresponding QA report section.
+Add actual command output and measured results to the evidence directory before final submission.
