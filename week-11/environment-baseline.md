@@ -1,41 +1,43 @@
 # Week 11 Environment Baseline
 
-## Environment
+## Infrastructure
+- Platform: Ubuntu VirtualBox virtual machine
+- Kubernetes distribution: k3d
+- Cluster name: inet4031
+- Cluster configuration: one server node and two agent nodes
+- Container runtime: Docker
 
-- Kubernetes distribution: k3s
-- Kubernetes version: v1.36.4+k3s1
-- Operating system: Ubuntu 26.04.1 LTS
-- Container runtime: containerd
-- Kubernetes nodes: 1
-- Evidence collection: collect-evidence.sh
+## Application
+- Frontend proxy: Nginx
+- Application: Flask
+- Database: PostgreSQL 16
+- Application image: week11-web:v1
+- External application port target: 8090
+- Flask Service port: 5000
+- PostgreSQL Service port: 5432
 
-## Observed Workload Status
+## Kubernetes Configuration
+- Flask initial replicas: 2
+- Flask maximum autoscaled replicas: 4
+- HPA CPU target: 60%
+- Flask readiness and liveness probes configured
+- Flask topology spreading configured
+- Flask PodDisruptionBudget: minimum 1 available
+- PostgreSQL persistent volume claim: 1Gi
+- NetworkPolicies defined for application traffic
 
-| Component | Observed Status |
-|---|---|
-| Kubernetes node | Ready |
-| PostgreSQL | Running, not Ready |
-| Flask application | Error |
-| PostgreSQL exporter | Ready |
-| Prometheus | Ready |
+## Resource Configuration
+- Flask CPU request: 100m
+- Flask CPU limit: 250m
+- Flask memory request: 64Mi
+- Flask memory limit: 128Mi
+- PostgreSQL memory limit: 128Mi
+- Nginx memory limit: 64Mi
 
-## Networking and Availability Gaps
+## Environment Limitations
+The Kubernetes API experienced timeouts during deployment attempts. Successful application of all Week 11 resources has not been confirmed.
 
-- Only one Kubernetes node is currently available.
-- No HorizontalPodAutoscaler resources are configured.
-- No PodDisruptionBudget resources are configured.
-- Flask application availability is affected by PostgreSQL startup failure.
-- Multi-node workload distribution has not been validated.
-- Node-failure resilience has not been tested.
+Runtime availability, autoscaling, network policy enforcement, and node-failure behavior remain unverified.
 
 ## Baseline Assessment
-
-The existing environment provides a foundation through k3s, Kubernetes Services,
-NetworkPolicies, Prometheus, persistent storage, and application deployments.
-
-However, the environment is not yet ready to demonstrate the networking track's
-availability and scaling objectives.
-
-These findings are the starting point for subsequent capstone implementation.
-No claim is made that autoscaling, multi-node resilience, or node-failure
-requirements have already been satisfied.
+The application and infrastructure configurations have been prepared. Runtime measurements and final evidence must be collected before claiming successful deployment or performance objectives.
