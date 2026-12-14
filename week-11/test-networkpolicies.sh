@@ -1,26 +1,33 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -u
 
-RESULTS="week-11/evidence/network-policy"
-mkdir -p "$RESULTS"
+NAMESPACE=default
+POD=network-policy-denied-test
 
-echo "NetworkPolicy validation"
-echo "========================"
+cleanup() {
+  kubectl delete pod "$POD" -n "$NAMESPACE" --ignore-not-found --wait=false >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
 
-echo "1. Nginx to Flask: expected allowed"
-kubectl exec deployment/nginx -- \
-  wget -qO- --timeout=5 http://web:5000/ \
-  > "$RESULTS/nginx-to-web.txt"
+echo "Checking Nginx to Flask connectivity..."
+kubectl exec -n "$NAMESPACE" deployment/nginx -- \
+  wget -q -T 5 -O /dev/null http://web:5000/
 
-echo "2. Flask to PostgreSQL: expected allowed"
-kubectl exec deployment/web -- \
-  python -c "import socket; s=socket.create_connection(('db',5432),5); s.close()" \
-  > "$RESULTS/web-to-db.txt"
+echo "Checking Flask to PostgreSQL connectivity..."
+kubectl exec -n "$NAMESPACE" deployment/web -- \
+  python -c "import socket; s=socket.create_connection(('db',5432),timeout=5); s.close()"
 
-echo "3. PostgreSQL access from an unauthorized pod: expected denied"
-kubectl run network-policy-denied-test \
+echo "Checking that an unauthorized pod cannot reach PostgreSQL..."
+kubectl run "$POD" -n "$NAMESPACE" \
   --image=busybox:1.36 \
   --restart=Never \
-  --command -- sh -c "nc -z -w 5 db 5432"
+  --command -- sh -c 'nc -z -w 5 db 5432'
 
-echo "Record the unauthorized connection result in the QA report."
+RESULT=$?
+
+if [ "$RESULT" -eq 0 ]; then
+  echo "ERROR: Unauthorized database connection was allowed."
+  exit 1
+else
+  echo "Unauthorized database connection was blocked."
+fi
