@@ -1,35 +1,37 @@
-# Week 11 Networking Capstone Deliverables
+# Week 11 Capstone Deliverables
 
-## Project Documentation
-- [x] Architecture documentation
-- [x] Architecture diagram
-- [x] Runbook
+## Documentation
+- [x] Architecture diagram and request-path analysis
+- [x] Operational runbook
+- [x] Tool versions
+- [x] QA report
+- [x] Retrospective
 - [x] Control matrix
 - [x] Risk register
-- [x] Retrospective
-- [x] QA report
 
-## Infrastructure Configuration
-- [x] Kubernetes application manifests
-- [x] Flask Deployment configured for two initial replicas
-- [x] Horizontal Pod Autoscaler configured for up to four replicas
-- [x] PostgreSQL persistent volume claim
-- [x] Nginx reverse proxy configuration
-- [x] Kubernetes Services
-- [x] NetworkPolicy manifests
-- [x] PodDisruptionBudget manifest
+## Kubernetes Configuration
+- [x] Flask Deployment with two initial replicas
+- [x] PostgreSQL Deployment and persistent storage
+- [x] Nginx reverse proxy and Service
+- [x] Horizontal Pod Autoscaler
+- [x] NetworkPolicies
+- [x] Flask readiness and liveness probes
+- [x] Pod topology spread constraints
+- [x] PodDisruptionBudget
 
-## Evidence and Validation
-- [ ] Application availability evidence
-- [ ] Stepped k6 load-test results
-- [ ] Flask scaling evidence
-- [ ] Three-minute node-failure drill results
-- [ ] NetworkPolicy allowed/denied traffic evidence
-- [ ] Final performance measurements
+## Test Preparation
+- [x] Stepped-load test script
+- [x] Node-failure test script
+- [x] Node-failure drill script
+- [x] Network policy validation script
+- [x] Evidence collection script
 
-## Final Submission
-- [ ] Update QA report with measured results
-- [ ] Update environment baseline
-- [ ] Capture final evidence
-- [ ] Prepare final demonstration
-- [ ] Push final project changes
+## Outstanding Submission Requirements
+- [ ] Confirm successful Kubernetes deployment
+- [ ] Collect measured load-test results
+- [ ] Collect measured node-failure results
+- [ ] Record network policy validation results
+- [ ] Complete evidence index
+- [ ] Deliver final demonstration
+
+Runtime validation and measured evidence remain outstanding. Configuration files and test scripts do not establish successful runtime results.
