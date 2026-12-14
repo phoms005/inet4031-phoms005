@@ -1,44 +1,60 @@
 # Week 11 Networking Capstone Demonstration
 
-## Demonstration Objective
-Present the Harborlight Logistics networking solution, its architecture, scaling configuration, network boundaries, resilience design, and operational documentation.
+## Demonstration Duration
+8–10 minutes
 
-## Suggested 8–10 Minute Presentation
+## 1. Project Overview (1 minute)
+Explain Harborlight Logistics' need to support increased StatusTracker traffic using its existing infrastructure.
 
-### 1. Business Problem (1 minute)
-Harborlight Logistics expects traffic to triple. The existing application must handle increased demand while maintaining reliable service.
+## 2. Architecture (2 minutes)
+Present ARCHITECTURE.md.
 
-### 2. Architecture (2 minutes)
 Explain the request path:
-Client → Nginx → Flask Service → Flask Replicas → PostgreSQL Service → Persistent Storage.
 
-Describe the roles of Kubernetes Services, Deployments, and persistent storage.
+Client → Nginx → Flask Service → Flask replicas → PostgreSQL Service.
 
-### 3. Scaling Strategy (2 minutes)
+Describe Kubernetes DNS, persistent storage, and NetworkPolicies.
+
+## 3. Kubernetes Implementation (2 minutes)
+Present the Kubernetes manifests.
+
 Explain:
 - Two initial Flask replicas.
-- CPU-based Horizontal Pod Autoscaler.
-- Maximum of four Flask replicas.
-- PostgreSQL remains a single replica.
+- CPU-based HPA targeting 60%, maximum four replicas.
+- Flask readiness and liveness probes.
+- CPU and memory requests and limits.
+- Pod topology spread constraints.
+- PodDisruptionBudget.
+- PostgreSQL persistent storage.
+- Nginx reverse proxy.
 
-### 4. Network Security (1 minute)
-Explain the NetworkPolicies governing communication between Nginx, Flask, PostgreSQL, and DNS.
+## 4. Network Security (1 minute)
+Present networkpolicies.yaml.
 
-### 5. Resilience (1 minute)
-Describe the PodDisruptionBudget, readiness and liveness probes, and planned node-failure exercise.
+Explain permitted Nginx-to-Flask and Flask-to-PostgreSQL communication, along with DNS requirements.
 
-### 6. Evidence and Results (2 minutes)
-Present measured load-test results, scaling behavior, node-failure results, and network-policy validation when available.
+## 5. Performance and Availability Plan (2 minutes)
+Present the k6 scripts.
 
-Do not present unmeasured results as successful.
+Explain the stepped-load workload and node-failure drill.
 
-### 7. Closing (1 minute)
-Summarize the architecture decisions, operational limitations, and remaining improvements.
+Describe the intended measurements:
+- HTTP request failure rate.
+- Response latency.
+- Replica scaling.
+- Application recovery during node disruption.
 
-## Demonstration Preparation
-- Review ARCHITECTURE.md.
-- Review RUNBOOK.md.
-- Review QA-REPORT.md.
-- Open the control matrix and risk register.
-- Have collected evidence available.
-- Clearly distinguish completed configuration from validated performance.
+Do not claim performance targets were achieved without measured results.
+
+## 6. Results and Limitations (1 minute)
+Present the QA report and evidence index.
+
+Explain that Kubernetes API timeouts prevented confirmation of the complete deployment and runtime validation.
+
+Distinguish implemented configuration from measured outcomes.
+
+## 7. Conclusion (1 minute)
+Summarize the infrastructure improvements, security controls, and remaining runtime validation requirements.
+
+## Demonstration Integrity
+Do not present planned tests as completed tests. Clearly identify unavailable runtime evidence and unverified performance objectives.
