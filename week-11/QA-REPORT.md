@@ -2,9 +2,13 @@
 
 ## Configured
 - Flask Deployment with two initial replicas.
+- Flask pod topology spreading across Kubernetes nodes.
 - CPU-based HPA targeting 60%, with a maximum of four replicas.
+- Flask readiness and liveness probes.
+- CPU and memory requests and limits for application containers.
+- PodDisruptionBudget maintaining at least one available Flask replica.
 - PostgreSQL persistent storage.
-- Nginx reverse proxy.
+- Nginx reverse proxy with Kubernetes Service discovery.
 - NetworkPolicies for application traffic.
 
 ## Tests awaiting measured results
