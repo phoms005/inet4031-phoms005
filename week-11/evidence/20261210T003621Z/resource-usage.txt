@@ -1,0 +1,3 @@
+$ kubectl top nodes
+NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+inet4031   340m         34%      1913Mi          56%

@@ -1,0 +1,11 @@
+$ kubectl get deployments -A
+NAMESPACE     NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+default       db                              0/1     1            0           58d
+default       db-exporter                     1/1     1            1           34d
+default       web                             0/1     1            0           58d
+kube-system   coredns                         1/1     1            1           69d
+kube-system   local-path-provisioner          1/1     1            1           69d
+kube-system   metrics-server                  1/1     1            1           69d
+kube-system   traefik                         1/1     1            1           69d
+monitoring    prometheus-kube-state-metrics   1/1     1            1           55d
+monitoring    prometheus-server               1/1     1            1           55d

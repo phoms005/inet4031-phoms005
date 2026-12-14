@@ -1,0 +1,5 @@
+$ kubectl get deployments -A
+NAMESPACE     NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+kube-system   coredns                  0/1     1            0           61s
+kube-system   local-path-provisioner   0/1     1            0           59s
+kube-system   metrics-server           0/1     1            0           47s

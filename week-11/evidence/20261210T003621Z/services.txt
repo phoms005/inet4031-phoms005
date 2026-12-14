@@ -1,0 +1,12 @@
+$ kubectl get services -A
+NAMESPACE     NAME                                  TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
+default       db                                    ClusterIP      10.43.137.93    <none>        5432/TCP                     58d
+default       db-exporter                           ClusterIP      10.43.32.187    <none>        9187/TCP                     34d
+default       kubernetes                            ClusterIP      10.43.0.1       <none>        443/TCP                      69d
+default       web                                   ClusterIP      10.43.82.27     <none>        8080/TCP                     58d
+kube-system   kube-dns                              ClusterIP      10.43.0.10      <none>        53/UDP,53/TCP,9153/TCP       69d
+kube-system   metrics-server                        ClusterIP      10.43.29.66     <none>        443/TCP                      69d
+kube-system   traefik                               LoadBalancer   10.43.13.122    10.0.2.15     80:30245/TCP,443:31222/TCP   69d
+monitoring    prometheus-kube-state-metrics         ClusterIP      10.43.136.172   <none>        8080/TCP                     56d
+monitoring    prometheus-prometheus-node-exporter   ClusterIP      10.43.216.238   <none>        9100/TCP                     56d
+monitoring    prometheus-server                     ClusterIP      10.43.79.57     <none>        80/TCP                       56d

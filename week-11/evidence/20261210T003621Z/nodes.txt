@@ -1,0 +1,3 @@
+$ kubectl get nodes -o wide
+NAME       STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+inet4031   Ready    control-plane   69d   v1.36.4+k3s1   10.0.2.15     <none>        Ubuntu 26.04.1 LTS   7.0.0-43-generic (amd64)   containerd://2.3.4-k3s1.36
