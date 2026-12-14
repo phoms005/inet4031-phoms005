@@ -36,3 +36,14 @@ Track: Networking and Cloud Infrastructure
 5. Validate pod distribution, health checks, and disruption budgets.
 6. Perform k6 load testing and a controlled node-failure drill.
 7. Automate evidence collection and retain test results.
+
+## Additional implementation updates
+
+| Control | Requirement | Implementation | Status |
+|---|---|---|---|
+| C22 | Distribute Flask replicas across nodes | Kubernetes topology spread constraint using hostname | Configured |
+| C23 | Monitor Flask application health | Readiness and liveness HTTP probes | Configured |
+| C24 | Maintain application availability during voluntary disruptions | PodDisruptionBudget with minAvailable: 1 | Configured |
+| C25 | Document end-to-end request routing | Client, Nginx, Flask Service, Flask replicas, PostgreSQL Service, and persistent storage | Documented |
+
+These controls describe configured resources. Runtime behavior has not been verified.
